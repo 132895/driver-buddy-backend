@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Driver Panel</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #status {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Driver Panel</h1>
+ <input type="number" id="bookingId" placeholder="Booking ID">
+<button onclick="completeRide()">Complete Ride</button>
+
+<div id="status"></div>
+
+<script>
+    async function completeRide() {
+        const id = document.getElementById("bookingId").value;
+
+        const res = await fetch(`http://127.0.0.1:8000/bookings/${id}/complete`, {
+            method: "PUT"
+        });
+
+        const data = await res.json();
+
+        document.getElementById("status").innerText = data.message;
+    }
+</script>
+
+</body>
+
+</html>
